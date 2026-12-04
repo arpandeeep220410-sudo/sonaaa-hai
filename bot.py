@@ -604,6 +604,7 @@ def redeem_code_upi_golddrop(
 # SCAN & PROCESS FLOW
 # ═══════════════════════════════════════════════════════
 async def run_scan_on_urls(update: Update, urls: list[str]) -> None:
+    global SEEN_CACHE
     cfg = load_config()
     if update.effective_chat and not cfg.get("chat_id"):
         cfg["chat_id"] = update.effective_chat.id
@@ -740,6 +741,7 @@ async def cancel_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def handle_buttons_and_input(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    global SEEN_CACHE
     msg = update.message
     if not msg:
         return
@@ -870,7 +872,6 @@ async def handle_buttons_and_input(update: Update, context: ContextTypes.DEFAULT
 
     if text == BTN_CLEAR_SEEN:
         context.user_data.pop("awaiting", None)
-        global SEEN_CACHE
         SEEN_CACHE.clear()
         save_seen()
         await msg.reply_text("🧹 Seen cache clear ho gaya.", reply_markup=MAIN_KEYBOARD)
